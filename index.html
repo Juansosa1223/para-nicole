@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#071e2a">
+  <title>Nicole · Edición 25 de Diciembre</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/ghibli-world.css">
+</head>
+<body>
+  <!-- Ecosistema vivo continuo: aves Ghibli en la cima -> polen al atardecer -> luciérnagas en el pantano -->
+  <canvas id="ambient-sky" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Video Introductorio Animado (adaptado sobre la bruma del valle Ghibli para fundirse suave al entrar) -->
+  <div id="story-modal" class="video-intro-overlay" role="dialog" aria-modal="true" aria-label="Video introductorio: Nuestra historia">
+    <div class="video-intro-shell">
+      <div class="video-cinema-card">
+        <video
+          id="intro-video"
+          class="intro-video-el"
+          src="./assets/video/intro-nicole.mp4"
+          poster="./assets/video/poster-nicole.jpg"
+          playsinline
+          webkit-playsinline
+          preload="metadata"
+        ></video>
+
+        <header class="video-hud-top">
+          <div class="video-progress-track" id="video-progress-track" role="slider" aria-label="Progreso del video" tabindex="0">
+            <div class="video-progress-fill" id="video-progress-fill"></div>
+          </div>
+          <div class="video-hud-row">
+            <span class="video-timecode" id="video-timecode">0:00 / 1:28</span>
+            <div class="video-hud-actions">
+              <button type="button" class="video-hud-btn" id="video-mute-btn" aria-label="Silenciar o activar sonido">
+                Sonido ON
+              </button>
+              <button type="button" class="video-hud-btn" id="story-skip-btn">
+                Entrar al viaje
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="video-start-layer" id="video-start-layer">
+          <button type="button" class="video-big-play-btn" id="video-start-btn">
+            <span class="big-play-circle">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            </span>
+            <span class="big-play-label">Ver nuestra historia</span>
+            <span class="big-play-sub">Sube el volumen de tu teléfono</span>
+          </button>
+        </div>
+
+        <div class="video-end-layer is-hidden" id="video-end-layer">
+          <div class="video-end-card">
+            <p class="video-end-eyebrow">25 de Diciembre</p>
+            <h2 class="video-end-title">Feliz cumpleaños y feliz Navidad, mi amor hermosa</h2>
+            <button type="button" class="video-enter-gift-btn" id="story-enter-btn">
+              Entrar a tu universo, Nicole
+            </button>
+            <button type="button" class="video-replay-inline-btn" id="video-replay-inline-btn">
+              Volver a ver la película
+            </button>
+          </div>
+        </div>
+
+        <div class="video-hud-bottom" id="video-hud-bottom">
+          <button type="button" class="video-toggle-pill" id="video-toggle-btn" aria-label="Pausar o reproducir">
+            Pausar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lector Modal de Cartas Abiertas -->
+  <div id="letter-modal" class="letter-modal-overlay is-hidden" role="dialog" aria-modal="true" aria-label="Carta para Nicole">
+    <div class="letter-sheet">
+      <div class="letter-sheet-top">
+        <span class="letter-sheet-tag" id="letter-modal-tag">Carta</span>
+        <button type="button" class="letter-close-btn" id="letter-close-btn" aria-label="Cerrar carta">Cerrar</button>
+      </div>
+      <h3 class="letter-sheet-title" id="letter-modal-title"></h3>
+      <div class="letter-sheet-body" id="letter-modal-body"></div>
+      <div class="letter-sheet-sign" id="letter-modal-sign"></div>
+    </div>
+  </div>
+
+  <!-- RECORRIDO CONTINUO PARALLAX: STUDIO GHIBLI -> EL PANTANO DE EVANGELINE -->
+  <div class="page-wrapper" id="main-content">
+
+    <!-- =====================================================================
+         ESTACIÓN 01 · EL VALLE DEL VIENTO Y LAS NUBES (MAÑANA GHIBLI · HERO)
+         ===================================================================== -->
+    <header id="inicio" class="ghibli-realm realm-hero">
+      <div class="realm-art-stage" aria-hidden="true">
+        <img src="./assets/img/scenes/ghibli-01-hero-meadow.jpg" alt="" class="realm-art-img" fetchpriority="high">
+        <div class="realm-atmosphere"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-top-bar">
+          <div class="hero-masthead">
+            <span class="masthead-dot"></span>
+            <span>Edición Especial · 25.12 · Cumpleaños &amp; Navidad</span>
+          </div>
+
+          <button type="button" class="sfx-pill-btn is-on" id="sfx-toggle-btn" aria-label="Activar o silenciar sonidos de interacción">
+            <span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="sfx-label">Sonidos</span>
+          </button>
+        </div>
+
+        <span class="realm-index-tag tag-on-light">01 / El Valle de la Mañana</span>
+        <p class="hero-pretitle">Un viaje en el tiempo dedicado a</p>
+        <h1 class="hero-display">
+          <span>Nicole</span>
+        </h1>
+
+        <p class="hero-manifesto">
+          De dos compañeros equis en séptimo grado y una cartulina desplegable a las 7:21&nbsp;a.&nbsp;m., a este paisaje pintado a tu medida. Baja despacio hasta llegar a la noche iluminada.
+        </p>
+
+        <div class="hero-grid-desktop">
+          <!-- Reloj Vivo al Segundo -->
+          <div class="live-clock-card" aria-label="Tiempo exacto que llevamos juntos">
+            <div class="live-clock-header">
+              <span class="live-pulse"></span>
+              <span>Tiempo juntos en vivo · Día 1 de cada mes</span>
+            </div>
+
+            <div class="live-clock-main">
+              <div class="clock-stat">
+                <span class="clock-num" id="count-years">3</span>
+                <span class="clock-lbl" id="unit-years">años</span>
+              </div>
+              <span class="clock-div">/</span>
+              <div class="clock-stat">
+                <span class="clock-num" id="count-months">3</span>
+                <span class="clock-lbl" id="unit-months">meses</span>
+              </div>
+              <span class="clock-div">/</span>
+              <div class="clock-stat">
+                <span class="clock-num" id="count-days">14</span>
+                <span class="clock-lbl" id="unit-days">días</span>
+              </div>
+            </div>
+
+            <div class="live-clock-sub">
+              <span>Cada segundo desde las 7:21 a. m.:</span>
+              <strong id="live-hms">00h : 00m : 00s</strong>
+            </div>
+          </div>
+
+          <!-- Tarjeta para volver a ver el cortometraje animado -->
+          <div class="film-feature-card">
+            <div class="film-poster-thumb">
+              <img src="./assets/video/poster-nicole.jpg" alt="Cortometraje animado de Juan y Nicole">
+              <button type="button" class="film-play-trigger" id="replay-story-btn" aria-label="Reproducir película introductoria">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+            </div>
+            <div class="film-feature-info">
+              <span class="film-chip">Cortometraje · 1:28</span>
+              <h2>Nuestra historia animada</h2>
+              <p>Desde el salón de 7.º y la escoba a las 3:40 p. m. hasta hoy.</p>
+              <button type="button" class="film-text-cta" id="replay-story-link">
+                Ver con sonido →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cinta cinética con sus guiños reales -->
+        <div class="kinetic-marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <span>7.º GRADO · COMPAÑEROS EQUIS</span>
+            <span>✦</span>
+            <span>BEBESOTE &amp; MI HIPPIE FAV</span>
+            <span>✦</span>
+            <span>MIÉRCOLES 3:40 P. M. · LA ESCOBA</span>
+            <span>✦</span>
+            <span>31 DE AGOSTO · 7:21 A. M.</span>
+            <span>✦</span>
+            <span>DÍA 1 DE CADA MES</span>
+            <span>✦</span>
+            <span>25 DE DICIEMBRE · MI AMOR HERMOSA</span>
+            <span>✦</span>
+            <span>7.º GRADO · COMPAÑEROS EQUIS</span>
+            <span>✦</span>
+            <span>BEBESOTE &amp; MI HIPPIE FAV</span>
+            <span>✦</span>
+            <span>MIÉRCOLES 3:40 P. M. · LA ESCOBA</span>
+            <span>✦</span>
+            <span>31 DE AGOSTO · 7:21 A. M.</span>
+            <span>✦</span>
+            <span>DÍA 1 DE CADA MES</span>
+            <span>✦</span>
+            <span>25 DE DICIEMBRE · MI AMOR HERMOSA</span>
+            <span>✦</span>
+          </div>
+        </div>
+
+        <!-- La Cartulina Desplegable Interactiva en 3D sobre la pradera -->
+        <div class="reveal">
+          <div class="scenic-header-panel scenic-panel-light">
+            <span class="chapter-eyebrow">El origen de esta página</span>
+            <h2 class="chapter-title">De aquella <em>cartulina</em> a este valle</h2>
+            <p class="chapter-lead">
+              Aquel 31 de agosto me pediste que me volteara y no te mirara mientras abrías tu cartulina con tu chocolatina derretida. Tócala para desplegarla o doblarla.
+            </p>
+          </div>
+
+          <div class="accordion-card-wrap">
+            <div class="cartulina-3d" id="cartulina-3d">
+              <div class="cartulina-fold fold-left">
+                <span class="fold-date">31 · AGO · 7:21 A. M.</span>
+                <h4>«Voltéate y no me mires»</h4>
+                <p>Una cartulina hecha a mano, nuestras primeras fotos y los nervios antes de escuchar tu «¡Ya!».</p>
+              </div>
+              <div class="cartulina-fold fold-center">
+                <span class="fold-date">EL PUENTE EN EL TIEMPO</span>
+                <h4>«Sí quiero»</h4>
+                <p>Acordamos que cada día 1 celebraríamos lo nuestro. Desde entonces cada mes suma un capítulo más.</p>
+              </div>
+              <div class="cartulina-fold fold-right">
+                <span class="fold-date">25 · DIC · HOY</span>
+                <h4>Tu regalo vivo</h4>
+                <p>Hoy esa cartulina viajó hasta convertirse en este recorrido con nuestra música, memorias y cartas.</p>
+              </div>
+            </div>
+            <button type="button" class="cartulina-toggle-btn" id="cartulina-toggle-btn">
+              Desplegar / Doblar cartulina
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cresta orgánica de pasto y flores mecidas por el viento que conecta hacia el acantilado de la cascada -->
+      <svg class="realm-divider-svg realm-divider-bottom" viewBox="0 0 1440 135" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path class="sway-grass-slow" d="M0,96 C220,38 440,118 720,76 C1010,32 1230,98 1440,52 L1440,135 L0,135 Z" fill="#17443c" fill-opacity="0.72"/>
+        <path class="sway-grass-fast" d="M0,112 C280,68 530,126 840,86 C1100,52 1290,104 1440,78 L1440,135 L0,135 Z" fill="#10332e"/>
+      </svg>
+    </header>
+
+    <!-- =====================================================================
+         ESTACIÓN 02 · LA CASCADA ESMERALDA (CAPÍTULO I · SPOTIFY & VINILOS)
+         ===================================================================== -->
+    <section id="musica" class="ghibli-realm realm-waterfall" aria-label="Nuestras canciones en Spotify">
+      <div class="realm-art-stage" aria-hidden="true">
+        <img src="./assets/img/scenes/ghibli-02-waterfall-valley.jpg" alt="" class="realm-art-img" loading="lazy">
+        <div class="waterfall-sunbeams"></div>
+        <div class="realm-atmosphere"></div>
+      </div>
+
+      <div class="container reveal">
+        <span class="realm-index-tag tag-on-dark">02 / La Cascada Esmeralda</span>
+        <div class="scenic-header-panel scenic-panel-dark">
+          <span class="chapter-eyebrow">Capítulo I · Banda Sonora</span>
+          <h2 class="chapter-title">Canciones que suenan a <em>nosotros</em></h2>
+          <p class="chapter-lead">
+            Como el murmullo del agua entre el bosque: toca cada disco para girar el vinilo, leer por qué es tuya y escanear su código de Spotify.
+          </p>
+        </div>
+
+        <div class="vinyl-list" id="songs-container"></div>
+      </div>
+
+      <!-- Silueta orgánica de colina soleada conectando con el atardecer Ghibli -->
+      <svg class="realm-divider-svg realm-divider-bottom" viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path class="sway-grass-slow" d="M0,82 C310,118 620,28 960,72 C1190,102 1330,64 1440,48 L1440,120 L0,120 Z" fill="#34594d"/>
+      </svg>
+    </section>
+
+    <!-- =====================================================================
+         ESTACIÓN 03 · COLINA DEL ATARDECER DORADO (CAPÍTULO II · POLAROIDS)
+         ===================================================================== -->
+    <section id="momentos" class="ghibli-realm realm-sunset" aria-label="Nuestros momentos">
+      <div class="realm-art-stage" aria-hidden="true">
+        <img src="./assets/img/scenes/ghibli-03-sunset-hills.jpg" alt="" class="realm-art-img" loading="lazy">
+        <div class="realm-atmosphere"></div>
+      </div>
+
+      <div class="container reveal">
+        <span class="realm-index-tag tag-on-light">03 / La Colina del Atardecer</span>
+        <div class="scenic-header-panel scenic-panel-light">
+          <span class="chapter-eyebrow">Capítulo II · Huellas en el tiempo</span>
+          <h2 class="chapter-title">Momentos que <em>nos trajeron aquí</em></h2>
+          <p class="chapter-lead">
+            Toca cualquiera de nuestras fotografías Polaroid para darle la vuelta y leer el recuerdo escrito detrás.
+          </p>
+        </div>
+
+        <div class="polaroid-grid" id="moments-container"></div>
+      </div>
+
+      <!-- Transición suave hacia las ramas del crepúsculo nocturno -->
+      <svg class="realm-divider-svg realm-divider-bottom" viewBox="0 0 1440 125" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,95 C320,42 660,116 1020,66 C1220,38 1355,74 1440,58 L1440,125 L0,125 Z" fill="#0c2733"/>
+      </svg>
+    </section>
+
+    <!-- =====================================================================
+         ESTACIÓN 04 · EL CREPÚSCULO DE LOS SAUCES (CAPÍTULO III · CARTAS)
+         ===================================================================== -->
+    <section id="cartas" class="ghibli-realm realm-twilight" aria-label="Sobres y cartas para Nicole">
+      <div class="realm-art-stage" aria-hidden="true">
+        <img src="./assets/img/scenes/bayou-04-twilight-willows.jpg" alt="" class="realm-art-img" loading="lazy">
+        <div class="realm-atmosphere"></div>
+      </div>
+
+      <div class="container reveal">
+        <span class="realm-index-tag tag-on-dark">04 / La Laguna de los Nenúfares</span>
+        <div class="scenic-header-panel scenic-panel-dark">
+          <span class="chapter-eyebrow">Capítulo III · De puño y letra</span>
+          <h2 class="chapter-title">Sobres sellados <em>bajo las primeras estrellas</em></h2>
+          <p class="chapter-lead">
+            Cuando empieza a encenderse la noche sobre el agua, toca el sello dorado de cada sobre para abrir y leer tu carta.
+          </p>
+        </div>
+
+        <div class="envelopes-stack" id="letters-container"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ESTACIÓN 05 · EL PANTANO DE EVANGELINE (25 DIC + BESO PRINCESA Y EL SAPO)
+         ===================================================================== -->
+    <section id="veinticinco" class="ghibli-realm realm-bayou-finale" aria-label="Especial 25 de diciembre y el beso bajo Evangeline">
+      <!-- Ramas colgantes de sauce llorón en la entrada del pantano nocturno -->
+      <svg class="realm-divider-svg realm-divider-top sway-willow" viewBox="0 0 1440 110" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 L1440,0 L1440,42 C1310,92 1210,20 1080,68 C940,22 830,86 710,32 C560,84 420,18 270,74 C150,30 70,82 0,46 Z" fill="#061822"/>
+      </svg>
+
+      <div class="container reveal">
+        <span class="realm-index-tag tag-on-dark">05 / Noche del 25 de Diciembre</span>
+        <div class="scenic-header-panel scenic-panel-dark">
+          <span class="chapter-eyebrow">Capítulo IV · Tu Día Especial</span>
+          <h2 class="chapter-title">25 de Diciembre · <em>Tu Cumpleaños &amp; Navidad</em></h2>
+          <p class="chapter-lead">
+            El día más bonito de todo el año porque celebramos tu vida y todo lo que iluminas.
+          </p>
+        </div>
+
+        <!-- Cuenta regresiva exacta al 25 de diciembre -->
+        <div class="bday-countdown-card" id="bday-countdown-card">
+          <span class="bday-countdown-title" id="bday-status-label">Cuenta regresiva para tu cumpleaños</span>
+          <div class="bday-countdown-grid">
+            <div class="bday-box">
+              <span class="bday-val" id="bday-days">09</span>
+              <span class="bday-lbl">Días</span>
+            </div>
+            <div class="bday-box">
+              <span class="bday-val" id="bday-hours">00</span>
+              <span class="bday-lbl">Horas</span>
+            </div>
+            <div class="bday-box">
+              <span class="bday-val" id="bday-mins">00</span>
+              <span class="bday-lbl">Min</span>
+            </div>
+            <div class="bday-box">
+              <span class="bday-val" id="bday-secs">00</span>
+              <span class="bday-lbl">Seg</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta interactiva para raspar con el dedo en el celular -->
+        <div class="scratch-wrapper">
+          <div class="scratch-header">
+            <span class="scratch-badge">Detalle interactivo</span>
+            <h3>Raspa con tu dedo la tarjeta dorada</h3>
+          </div>
+
+          <div class="scratch-card" id="scratch-card">
+            <div class="scratch-prize" id="scratch-prize-content"></div>
+            <canvas id="scratch-canvas" class="scratch-canvas" aria-label="Raspa para descubrir tu sorpresa"></canvas>
+          </div>
+          <button type="button" class="scratch-reset-btn" id="scratch-reset-btn">
+            Volver a cubrir tarjeta
+          </button>
+        </div>
+
+        <!-- ===============================================================
+             EPÍLOGO INOLVIDABLE: EL BESO EN EL PANTANO DE EVANGELINE & RAY
+             =============================================================== -->
+        <div id="final-beso" class="bayou-finale-sanctuary reveal">
+          <div class="evangeline-sky-crest">
+            <div class="twin-stars-emblem" aria-hidden="true">
+              <svg viewBox="0 0 80 46" fill="none">
+                <g class="star-evangeline">
+                  <path d="M28 3 L31 16 L44 19 L31 22 L28 35 L25 22 L12 19 L25 16 Z" fill="#fff5cc"/>
+                  <circle cx="28" cy="19" r="5" fill="#ffffff"/>
+                </g>
+                <g class="star-ray">
+                  <path d="M55 12 L57 21 L66 23 L57 25 L55 34 L53 25 L44 23 L53 21 Z" fill="#ffe28a"/>
+                  <circle cx="55" cy="23" r="3.2" fill="#ffffff"/>
+                </g>
+              </svg>
+            </div>
+            <span class="finale-eyebrow">Epílogo · Bajo la estrella Evangeline</span>
+            <h2 class="finale-display-title">Nuestro propio cuento bajo las <em>luciérnagas</em></h2>
+            <p class="finale-lead">
+              Como en aquel pantano iluminado de <em>La Princesa y el Sapo</em>, donde las luciérnagas guían el camino y dos estrellas brillan juntas para siempre en el cielo.
+            </p>
+          </div>
+
+          <!-- Cuadro pictórico vivo con canvas de luciérnagas, reflejo en el agua y destello de Evangeline -->
+          <figure class="bayou-kiss-stage" id="bayou-kiss-stage" role="button" tabindex="0" aria-label="Toca para encender las luciérnagas y pedir un deseo a Evangeline">
+            <img
+              src="./assets/img/scenes/princess-frog-05-kiss-finale.jpg"
+              alt="Juan y Nicole dándose un beso mágico sobre un puente rodeado de nenúfares, sauces, luciérnagas doradas y las dos estrellas Evangeline y Ray"
+              class="bayou-kiss-art"
+              loading="lazy"
+            >
+            <div class="bayou-kiss-vignette" aria-hidden="true"></div>
+            <canvas id="bayou-kiss-canvas" class="bayou-kiss-canvas" aria-hidden="true"></canvas>
+            <figcaption class="bayou-stage-caption">
+              <span class="bayou-caption-pill">
+                <i class="firefly-dot"></i>
+                <span>Juan &amp; Nicole · Evangeline</span>
+              </span>
+              <span class="bayou-caption-pill">Toca el cuadro ✨</span>
+            </figcaption>
+          </figure>
+
+          <div class="evangeline-actions">
+            <button type="button" class="evangeline-wish-btn" id="evangeline-wish-btn">
+              <span>✦</span>
+              <span>Encender las luciérnagas de Evangeline</span>
+            </button>
+
+            <div class="evangeline-vow-card" id="evangeline-vow-card">
+              <p class="evangeline-vow-quote">
+                «Mira hacia arriba, mi amor hermosa: como Ray mirando a su Evangeline, no importa cuántos años pasen desde aquel salón de séptimo ni cuántos caminos recorramos; cada día 1 y cada 25 de diciembre mi deseo siempre vas a ser tú.»
+              </p>
+              <span class="evangeline-vow-sign">Feliz cumpleaños y feliz Navidad · Con todo mi amor, Juan</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="landing-footer">
+          <p class="footer-dedication">Hecho con todo el amor por Juan para Nicole · 25 de Diciembre de 2026</p>
+        </footer>
+      </div>
+    </section>
+  </div>
+
+  <!-- Navegación inferior táctil Mobile-First -->
+  <nav class="bottom-dock" aria-label="Estaciones del recorrido">
+    <a href="#inicio" class="dock-link is-active">Valle</a>
+    <a href="#musica" class="dock-link">Cascada</a>
+    <a href="#momentos" class="dock-link">Atardecer</a>
+    <a href="#cartas" class="dock-link">Laguna</a>
+    <a href="#veinticinco" class="dock-link dock-finale">Evangeline</a>
+  </nav>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

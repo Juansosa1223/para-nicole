@@ -1,0 +1,50 @@
+/* Sistema de Diseño Editorial — Landing dedicada a Nicole (25.12) */
+:root {
+  /* Superficies claras (Cielo suave y niebla aguamarina) */
+  --bg-primary: #f2f9fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #dff1f4;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+
+  /* Superficies oscuras de alto contraste (Noche invernal / Cine) */
+  --dark-bg: #061620;
+  --dark-surface: #0d2635;
+  --dark-card: #123245;
+  --dark-border: rgba(132, 207, 198, 0.24);
+  --dark-text: #f2fafb;
+  --dark-muted: #9bc0cc;
+
+  /* Textos y tinta sobre claro */
+  --ink-stroke: #1b303b;
+  --text-primary: #122530;
+  --text-secondary: #486472;
+  --text-muted: #75909d;
+
+  /* Colores insignia de Nicole: Azul cielo claro + Azul verdoso clarito + Dorado cálido */
+  --accent-sky: #8ad0ec;
+  --accent-seafoam: #72cfc4;
+  --accent-primary: #27798b;
+  --accent-deep: #1a5866;
+  --accent-gold: #eab949;
+  --border-subtle: #c5e2e8;
+
+  /* Tipografías */
+  --font-serif: "Newsreader", "Georgia", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Espaciado Mobile-First */
+  --space-xs: 0.5rem;
+  --space-sm: 0.85rem;
+  --space-md: 1.25rem;
+  --space-lg: 2.25rem;
+  --space-xl: 4.25rem;
+
+  /* Radios y sombras con profundidad */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+  --shadow-soft: 0 12px 32px rgba(18, 37, 48, 0.07);
+  --shadow-elevated: 0 20px 48px rgba(10, 28, 38, 0.14);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
