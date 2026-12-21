@@ -110,7 +110,13 @@ export function initSpotifySection(songs = []) {
       if (song.qrImage) {
         qrMarkup = `
           <div class="qr-custom-img-wrap">
-            <img src="${song.qrImage}" alt="Código QR de Spotify para ${song.title}" loading="lazy">
+            <div class="spotify-card-frame">
+              <img src="${song.qrImage}" alt="Código de Spotify para ${song.title}" class="spotify-card-img" loading="lazy">
+            </div>
+            <p class="qr-scan-tip">Abre <strong>Spotify → Buscar → Cámara</strong> y apunta al código (o guárdalo en tus fotos)</p>
+            <a href="${song.qrImage}" download="spotify-nicole-${song.number}.jpg" class="spotify-save-code-btn">
+              Guardar tarjeta para escanear en tu cel ↓
+            </a>
           </div>
         `;
       } else if (parsed) {
@@ -130,12 +136,17 @@ export function initSpotifySection(songs = []) {
            </a>`
         : "";
 
+      const sleeveVisual = song.coverImage
+        ? `<img src="${song.coverImage}" alt="${song.title}" class="vinyl-sleeve-cover" loading="lazy">
+           <span class="sleeve-num sleeve-num-badge">${song.number}</span>`
+        : `<span class="sleeve-num">${song.number}</span>`;
+
       return `
         <article class="vinyl-card stagger-card ${idx === 0 ? "is-open" : ""}" style="--stagger: ${idx * 95}ms" data-song-id="${song.id}">
           <button type="button" class="vinyl-card-head" aria-expanded="${idx === 0 ? "true" : "false"}">
             <div class="vinyl-sleeve-group">
-              <div class="vinyl-sleeve" style="--vinyl-accent: ${song.color}">
-                <span class="sleeve-num">${song.number}</span>
+              <div class="vinyl-sleeve ${song.coverImage ? "has-cover" : ""}" style="--vinyl-accent: ${song.color}">
+                ${sleeveVisual}
               </div>
               <div class="vinyl-disc" aria-hidden="true">
                 <span class="vinyl-label" style="background: ${song.color}"></span>

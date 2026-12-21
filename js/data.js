@@ -12,41 +12,43 @@ export const siteData = {
   // Medianoche de su cumpleaños y Navidad
   birthdayISO: "2026-12-25T00:00:00-05:00",
 
-  // CAPÍTULO I: Canciones con Vinilo interactivo + QR / Código de Spotify
-  // Puedes poner spotifyUrl (link de open.spotify.com/track/...) o qrImage ("./assets/spotify-qrs/mi-qr.png")
+  // CAPÍTULO I: Canciones con Vinilo interactivo + Código escaneable de Spotify
   songs: [
     {
       id: "cancion-1",
       number: "01",
-      tag: "La que me recuerda cómo empezó todo",
-      title: "Nuestra Primera Canción",
-      artist: "Lista para poner tu link o QR real de Spotify",
-      color: "#72cfc4",
+      tag: "Pista I · Para escucharte cerca",
+      title: "Es Verdad",
+      artist: "Daniel, Me Estás Matando",
+      color: "#c95b56",
       note: "Cada vez que suena me acuerdo de cuando pasamos de hablar «solo por tareas» a no querer dejar de hablar en todo el día.",
-      spotifyUrl: "",
-      qrImage: ""
+      coverImage: "./assets/spotify-qrs/cover-01.jpg",
+      qrImage: "./assets/spotify-qrs/spotify-01.jpg",
+      spotifyUrl: ""
     },
     {
       id: "cancion-2",
       number: "02",
-      tag: "31 de Agosto · 7:21 a. m.",
-      title: "Canción de Nuestro Día 1",
-      artist: "Lista para poner tu link o QR real de Spotify",
-      color: "#8ad0ec",
+      tag: "Pista II · 31 de Agosto · 7:21 a. m.",
+      title: "Nuestra Segunda Canción",
+      artist: "Escanea el código en Spotify",
+      color: "#e0b63b",
       note: "Para escuchar pensando en aquella mañana de la cartulina desplegable, tu chocolatina derretida y tu «sí».",
-      spotifyUrl: "",
-      qrImage: ""
+      coverImage: "./assets/spotify-qrs/cover-02.jpg",
+      qrImage: "./assets/spotify-qrs/spotify-02.jpg",
+      spotifyUrl: ""
     },
     {
       id: "cancion-3",
       number: "03",
-      tag: "25 de Diciembre · Para Ti",
-      title: "Tu Canción de Cumpleaños",
-      artist: "Lista para poner tu link o QR real de Spotify",
-      color: "#eab949",
+      tag: "Pista III · 25 de Diciembre · Para Ti",
+      title: "Nuestra Tercera Canción",
+      artist: "Escanea el código en Spotify",
+      color: "#c97b7e",
       note: "Porque hoy cumples años tú, mi amor hermosa, y quería que esta canción quedara guardada aquí para siempre.",
-      spotifyUrl: "",
-      qrImage: ""
+      coverImage: "./assets/spotify-qrs/cover-03.jpg",
+      qrImage: "./assets/spotify-qrs/spotify-03.jpg",
+      spotifyUrl: ""
     }
   ],
 
