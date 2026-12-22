@@ -96,6 +96,14 @@ export const siteData = {
       title: "Vassar",
       image: "./assets/img/foto-06.jpg",
       backNote: "Nada que reprochar de este día; no hubo día más hermoso que haber compartido contigo un día tan lindo como lo fue Vassar."
+    },
+    {
+      id: "mom-7-regalo",
+      date: "Regalo Especial",
+      title: "El inicio de todo",
+      image: "./assets/img/foto-07.jpg",
+      isFeaturedGift: true,
+      backNote: "Poco recuerdas esto, yo sí por mi lado, lo recuerdo ferventemente; aquí inició todo, siendo un par de desconocidos que por cosas de la vida y casualidades que únicamente tú sabes cómo lo siento yo, llegaste, llegaste a cambiar mi vida y a hacerla menos pesada. Te doy infinitas gracias por ser quien eres y amarme de esa forma tan particular y genuina que tienes de amar, nunca dudes de quien te ama con todo su corazón. Te amo y te amaré por siempre mi vida. Feliz cumpleaños mi corazón hermosa."
     }
   ],
 

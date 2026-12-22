@@ -1083,6 +1083,27 @@ body.modal-open {
   cursor: pointer;
 }
 
+.polaroid-flip-card.polaroid-featured-gift {
+  height: 445px;
+  grid-column: 1 / -1;
+}
+
+.polaroid-flip-card.polaroid-featured-gift .polaroid-face {
+  border-color: rgba(234, 185, 73, 0.72);
+  box-shadow: 0 22px 52px rgba(24, 38, 36, 0.22), 0 0 32px rgba(234, 185, 73, 0.18);
+}
+
+.polaroid-flip-card.polaroid-featured-gift .polaroid-back {
+  overflow-y: auto;
+  justify-content: flex-start;
+  padding: 1.45rem 1.35rem;
+}
+
+.polaroid-flip-card.polaroid-featured-gift .polaroid-back-note {
+  font-size: 0.96rem;
+  line-height: 1.52;
+}
+
 .polaroid-flip-card:nth-child(odd) .polaroid-flip-inner {
   --rest-tilt: -0.9deg;
 }

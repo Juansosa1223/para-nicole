@@ -198,8 +198,10 @@ export function initMomentsSection(moments = []) {
         ? `<img src="${m.image}" alt="${m.title}" class="polaroid-photo-img" loading="lazy">`
         : getPhotoPlaceholderHTML(slotNum, suggested);
 
+      const featuredClass = m.isFeaturedGift ? " polaroid-featured-gift" : "";
+
       return `
-        <div class="polaroid-flip-card stagger-card" style="--stagger: ${(idx % 3) * 90}ms" tabindex="0" role="button" aria-label="Voltear recuerdo: ${m.title}">
+        <div class="polaroid-flip-card stagger-card${featuredClass}" style="--stagger: ${(idx % 3) * 90}ms" tabindex="0" role="button" aria-label="Voltear recuerdo: ${m.title}">
           <div class="polaroid-flip-inner">
             <div class="polaroid-face polaroid-front">
               <span class="polaroid-tape" aria-hidden="true"></span>
