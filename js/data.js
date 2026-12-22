@@ -56,52 +56,46 @@ export const siteData = {
   // Si luego agregas una foto real en ./assets/img/foto1.jpg, basta con ponerla en `image` y reemplaza la ilustración.
   moments: [
     {
-      id: "mom-7mo",
-      date: "7.º Grado",
-      title: "Dos compañeros equis",
-      image: "",
-      sceneKey: "grade7",
-      backNote: "Yo ya sabía perfecto quién eras tú en el salón, aunque tú vivías en tu mundo sin mirar nada que no te interesara en lo más mínimo."
+      id: "mom-1",
+      date: "Recuerdo 01",
+      title: "Una de las iniciales",
+      image: "./assets/img/foto-01.jpg",
+      backNote: "Una de las veces que fui a tu casa, nos sentamos en la sala y simplemente pasamos el día siendo nosotros mismos, maravilloso, ¿no?"
     },
     {
-      id: "mom-8vo",
-      date: "8.º Grado · Messenger",
-      title: "Bebesote & Mi Hippie Fav",
-      image: "",
-      sceneKey: "grade8",
-      backNote: "Según nosotros hablábamos netamente para pedirnos tareas, pero el corazón amarillo en nuestros apodos del chat decía otra cosa."
+      id: "mom-2",
+      date: "Recuerdo 02",
+      title: "De las fotos que más recuerdo",
+      image: "./assets/img/foto-02.jpg",
+      backNote: "Amé tanto ese día, creo que de los días más felices vividos en el colegio fue este, te veías hermosa con tu pijama."
     },
     {
-      id: "mom-11mayo",
-      date: "Mayo · 11.º Grado",
-      title: "De mejores amigos a encantado",
-      image: "",
-      sceneKey: "grade11_may",
-      backNote: "Volvimos a coincidir cuando tenía que ser. Entre tanta charla y tanta risa, ya me estabas empezando a encantar de verdad."
+      id: "mom-3",
+      date: "Recuerdo 03",
+      title: "El primer viaje que hicimos juntos",
+      image: "./assets/img/foto-03.jpg",
+      backNote: "Experiencias únicas y esta; enriquecedor y maravilloso haber viajado con tu familia a tomar un poco de sol, te amo."
     },
     {
-      id: "mom-escoba",
-      date: "Miércoles · 3:40 p. m.",
-      title: "La misión de la escoba",
-      image: "",
-      sceneKey: "august_kiss",
-      backNote: "Fuimos por una escoba y tomé el impulso de robarte un beso. Tu «creo que no me molestaría» en WhatsApp todavía me saca una sonrisa."
+      id: "mom-4",
+      date: "Recuerdo 04",
+      title: "Un photoshoot único",
+      image: "./assets/img/foto-04.jpg",
+      backNote: "Una foto que simplemente salió porque estabas en tu espejo; en realidad no me arrepiento de ser tu novio, mi amor."
     },
     {
-      id: "mom-31ago",
-      date: "31 de Agosto · 7:21 a. m.",
-      title: "«Voltéate y no me mires»",
-      image: "",
-      sceneKey: "august_31",
-      backNote: "Me hiciste darme la vuelta mientras veías la cartulina desplegable y tu chocolatina derretida, hasta escuchar tu «¡Ya!» y tu «Sí»."
+      id: "mom-5",
+      date: "Recuerdo 05",
+      title: "La primera vez",
+      image: "./assets/img/foto-05.jpg",
+      backNote: "Sí, la primera vez que pruebo un café de Juan Valdez; creo que te debo las gracias por mostrarme cosas que ahora amo y recuerdo como si fueras tú en cada una de ellas."
     },
     {
-      id: "mom-25dic",
-      date: "Cada Día 1 · Hoy 25 Dic",
-      title: "Más de tres años contigo",
-      image: "",
-      sceneKey: "december_25",
-      backNote: "Celebrando cada primero de mes nuestra decisión de estar juntos, y hoy celebrando tu vida y esta Navidad a tu lado."
+      id: "mom-6",
+      date: "Recuerdo 06",
+      title: "Vassar",
+      image: "./assets/img/foto-06.jpg",
+      backNote: "Nada que reprochar de este día; no hubo día más hermoso que haber compartido contigo un día tan lindo como lo fue Vassar."
     }
   ],
 
