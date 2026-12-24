@@ -104,7 +104,32 @@ export function initIntroStory() {
     playWithSoundFrom(0);
   }
 
-  startBtn.addEventListener("click", () => playWithSoundFrom(0));
+  async function openEnvelopeAndPlay() {
+    sfx.unlock();
+    sfx.playEnvelopeOpen();
+    startBtn.classList.add("is-opening");
+
+    video.currentTime = 0;
+    video.muted = false;
+    muteBtn.textContent = "Sonido ON";
+    endLayer.classList.add("is-hidden");
+    hudBottom.classList.remove("is-hidden");
+
+    try {
+      await video.play();
+    } catch {
+      startBtn.classList.remove("is-opening");
+      return;
+    }
+    updateToggleUI();
+
+    setTimeout(() => {
+      startLayer.classList.add("is-hidden");
+      startBtn.classList.remove("is-opening");
+    }, 420);
+  }
+
+  startBtn.addEventListener("click", openEnvelopeAndPlay);
   video.addEventListener("click", togglePlayPause);
   toggleBtn.addEventListener("click", togglePlayPause);
 
